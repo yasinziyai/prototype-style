@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ریدیزاین صفحه اصلی · سه پروتوتایپ</title>
+<link rel="stylesheet" href="shared/fonts.css">
+<style>
+body{background:#f4f1ec;padding:32px 24px 80px}
+.top{max-width:1500px;margin:0 auto 32px}
+.top h1{font-size:26px;font-weight:800}.top p{margin-top:8px;color:#6b6760;font-size:14px;line-height:1.9;max-width:760px}
+.proto{max-width:1500px;margin:0 auto 56px;padding:28px;border-radius:28px;background:#fff;box-shadow:0 20px 50px -34px rgba(60,30,20,.5)}
+.pt{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:24px}
+.pt h2{font-size:22px;font-weight:800;display:flex;align-items:center;gap:12px}
+.pt h2 b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--primary);color:#fff}
+.pt p{margin-top:8px;font-size:14px;color:#6b6760;line-height:1.9;max-width:720px}
+.pt ul{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.pt li{padding:4px 12px;border-radius:14px;background:var(--tint-100);color:var(--primary-active);font-size:12px;font-weight:500}
+.open{flex:none;padding:10px 18px;border-radius:20px;background:#2f2f2f;color:#fff;font-size:13px;font-weight:600}
+.devs{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.dev{position:relative;overflow:hidden;border-radius:14px;border:1px solid #e6e1da;background:#fff}
+.dev iframe{border:0;transform-origin:top right;position:absolute;top:0;right:0}
+.lbl{margin-bottom:8px;font-size:12px;color:#8a857d}
+@media(max-width:1000px){.devs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>ریدیزاین صفحه اصلی، هدر و فوتر: سه پروتوتایپ</h1>
+  <p>هر سه روی داده‌های واقعی فید <code dir="ltr">/v1/style/home</code> ساخته شده‌اند (اسنپ‌شات در <code dir="ltr">shared/data.js</code>). ساختار داده و ترتیب سکشن‌ها تغییر نکرده و فقط ظاهر سکشن‌ها، کارت محصول، هدر، فوتر و ناوبری پایین موبایل عوض شده است. پالت برند (ترَکوتا، زیتونی، کهربایی) و فونت ایران‌یکان‌ایکس حفظ شده. چارچوب‌ها زنده‌اند و می‌توانید داخلشان اسکرول و درگ کنید. با <code dir="ltr">?discount=1</code> انتهای آدرس هر پروتوتایپ، ظاهر کارت‌ها با تخفیف دیده می‌شود (فید فعلی تخفیف ندارد).</p>
+</div>
+<div id="list"></div>
+<script>
+const P = [
+  { f: "a-editorial.html", k: "A", t: "ادیتوریال گرم", d: "آرام، هوادار و پریمیوم. کارت بدون قاب با تصویر بزرگ و قیمت درشت؛ رنگ برند فقط در جزئیات. مناسب برندی که می‌خواهد لوکس‌تر دیده شود.",
+    tags: ["هدر یک‌ردیفه + ناوبری زیرخطی", "اسلایدر با تب‌های پیشرفت", "دسته‌ها دایره‌ای", "پرفروش‌ها: پودیوم + لیست رتبه‌ای", "فوتر عاجی مینیمال"] },
+  { f: "b-marketplace.html", k: "B", t: "بازار پرانرژی", d: "پرتراکم و فروش‌محور. نوار ناوبری زیتونی تیره، باندهای رنگی تمام‌عرض برای شگفتانه و منتخب جمعه، کارت قاب‌دار با خط‌چین قیمت.",
+    tags: ["هدر دو طبقه با دکمهٔ جستجو", "باند ترکوتایی شگفتانه", "پرفروش‌ها: پنل دو نیمه با مدال", "کارت قاب‌دار + روبان تخفیف", "فوتر تیره زیتونی"] },
+  { f: "c-soft-bento.html", k: "C", t: "بنتوی نرم", d: "اپ‌مانند و دوستانه. هدر شناور شیشه‌ای، کارت دسته‌ها روی هیرو، کارت تصویرمحور با پنل اطلاعات شناور، گوشه‌های خیلی گرد و بلوک‌های رنگی.",
+    tags: ["هدر شناور گرد", "دسته‌ها روی هیرو", "کارت با پنل اطلاعات شناور", "پرفروش‌ها: بنتو تصویرمحور", "فوتر کارتی + ناوبری شناور موبایل"] },
+];
+const el = document.getElementById("list");
+el.innerHTML = P.map((p, i) => `
+<section class="proto"><div class="pt"><div><h2><b>${p.k}</b>${p.t}</h2><p>${p.d}</p><ul>${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul></div><a class="open" href="${p.f}" target="_blank">باز کردن تمام‌صفحه</a></div>
+<div class="devs"><div><div class="lbl">دسکتاپ ۱۴۴۰</div><div class="dev" data-w="1440" data-h="900"><iframe src="${p.f}" title="${p.t} دسکتاپ"></iframe></div></div>
+<div><div class="lbl">موبایل ۳۹۰</div><div class="dev" data-w="390" data-h="844"><iframe src="${p.f}" title="${p.t} موبایل"></iframe></div></div></div></section>`).join("");
+const fit = () => document.querySelectorAll(".dev").forEach((d) => {
+  const w = +d.dataset.w, h = +d.dataset.h, s = d.clientWidth / w || d.parentElement.clientWidth / w;
+  const f = d.firstElementChild; f.style.width = w + "px"; f.style.height = h + "px"; f.style.transform = `scale(${s})`; d.style.height = h * s + "px";
+});
+addEventListener("resize", fit); fit(); setTimeout(fit, 100);
+</script>
+</body>
+</html>

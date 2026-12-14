@@ -66,7 +66,7 @@ function countdown(root) {
     const now = new Date(), end = new Date(now); end.setHours(23, 59, 59, 999);
     const s = Math.max(0, Math.floor((end - now) / 1000));
     const v = [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map(pad);
-    $$("[data-t]", root).forEach((e, i) => (e.textContent = fa(v[i]).replace(/^۰(?=\d)/, "۰")));
+    $$("[data-t]", root).forEach((e, i) => (e.textContent = v[i].replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d])));
   };
   tick(); setInterval(tick, 1000);
 }

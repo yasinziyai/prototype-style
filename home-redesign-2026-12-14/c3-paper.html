@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پروتوتایپ C۳ · کاغذی</title>
+<link rel="stylesheet" href="shared/fonts.css">
+<style>
+/* ───────── C۳ · «کاغذی» — همان چیدمان بنتوی C، ولی تخت و چاپی: خط مویی به‌جای سایه، گوشه‌های کم‌گرد، بدون گرادیان و شیشه، رنگ برند فقط در جاهای مهم ───────── */
+:root{--hair:#e6dfd8;--paper:#f6f1ec;--r:6px;--r-s:4px}
+body{background:#fff;padding-bottom:64px}
+@media(min-width:1024px){body{padding-bottom:0}}
+::-webkit-scrollbar{display:none}
+.dragging *{pointer-events:none}
+.wrap{width:min(1280px,100% - 32px);margin-inline:auto}
+@media(min-width:1024px){.wrap{width:min(1280px,100% - 64px)}}
+.sec{margin-top:36px}
+@media(min-width:1024px){.sec{margin-top:64px}}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--hair)}
+.hd-in{display:flex;align-items:center;gap:12px;height:56px}
+.hd-logo img{height:34px;width:auto}.hd-logo .dk{display:none}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:40px;padding-inline:12px;border:1px solid var(--hair);border-radius:var(--r-s);color:var(--muted);transition:border-color .15s}
+.search:focus-within{border-color:var(--ink)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:13px;color:var(--ink)}
+.search input::placeholder{color:#a59f98}
+.hd-act,.hd-nav{display:none}
+@media(min-width:1024px){
+  .hd-in{height:76px;gap:28px}
+  .hd-logo img{height:46px}.hd-logo .mb{display:none}.hd-logo .dk{display:block}
+  .search{height:46px;padding-inline:16px;background:var(--paper);border-color:transparent}
+  .search:focus-within{background:#fff;border-color:var(--ink)}
+  .hd-act{display:flex;align-items:center;gap:8px}
+  .login{display:flex;align-items:center;gap:8px;height:46px;padding-inline:20px;border-radius:var(--r-s);background:var(--ink);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s}
+  .login:hover{background:var(--primary)}
+  .round{position:relative;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--hair);border-radius:var(--r-s);transition:.15s}
+  .round:hover{border-color:var(--ink)}
+  .round i{position:absolute;top:-7px;left:-7px;min-width:18px;height:18px;padding-inline:4px;border-radius:2px;background:var(--primary);color:#fff;font:600 11px/18px "iranyekanx";text-align:center;font-style:normal}
+  .hd-nav{display:flex;align-items:center;gap:30px;height:46px;border-top:1px solid var(--hair)}
+  .hd-nav a,.hd-nav button{position:relative;display:flex;align-items:center;gap:8px;height:100%;font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+  .hd-nav a::after,.hd-nav button::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--primary);transform:scaleX(0);transition:transform .2s}
+  .hd-nav a:hover,.hd-nav button:hover{color:var(--primary-active)}.hd-nav a:hover::after,.hd-nav button:hover::after{transform:none}
+  .hd-nav .all{font-weight:700;color:var(--ink);padding-inline-end:30px;border-inline-end:1px solid var(--hair)}
+}
+
+/* hero */
+.hero{margin-top:12px}
+.hero-frame{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--olive-100)}
+@media(min-width:1024px){.hero{margin-top:24px}.hero-frame{aspect-ratio:3/1}}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;z-index:0}
+.slide.on{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.hero-ar{display:none}
+.hero-tabs{display:flex;gap:6px;margin-top:10px}
+.hero-tabs button{flex:1;position:relative;padding-top:9px;text-align:start;font-size:12px;font-weight:500;color:var(--muted);transition:color .2s}
+.hero-tabs button::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:var(--hair)}
+.hero-tabs button::after{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:var(--primary);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.hero-tabs button.on{color:var(--ink);font-weight:700}.hero-tabs button.on::after{transform:none}
+.hero-tabs button span{display:none}
+@media(min-width:1024px){
+  .hero-tabs{gap:16px;margin-top:14px}.hero-tabs button{font-size:14px;padding-top:12px}.hero-tabs button span{display:inline}
+  .hero-ar{display:grid;place-items:center;position:absolute;bottom:20px;z-index:3;width:44px;height:44px;border-radius:var(--r-s);background:#fff;color:var(--ink);transition:.15s}
+  .hero-ar:hover{background:var(--ink);color:#fff}.hero-ar.p{right:20px}.hero-ar.n{right:72px}
+}
+
+/* categories — a ruled strip, no floating card */
+.cats{display:flex;gap:4px;overflow-x:auto;padding-block:18px;border-bottom:1px solid var(--hair);cursor:grab}
+.cat{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;font-weight:500;text-align:center}
+.cat .c{display:grid;place-items:center;width:64px;height:64px;border-radius:var(--r-s);background:var(--tint-50);transition:background .2s}
+.cat img{width:36px;height:36px;object-fit:contain}
+.cat:hover .c{background:var(--tint-200)}
+@media(min-width:1024px){
+  .cats{justify-content:space-between;overflow:visible;padding-block:28px}
+  .cat{width:auto;flex:1;gap:12px;font-size:14px}
+  .cat .c{width:92px;height:92px}.cat img{width:52px;height:52px}
+}
+
+/* section heads — a ruled line, no icon tiles */
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid var(--ink)}
+.sh h2{font-size:19px;font-weight:800;line-height:1.3}
+.sh h2 small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--muted)}
+.sh-l{display:flex;align-items:center;gap:12px}
+.more{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--primary-active);border-bottom:1px solid currentColor;padding-bottom:1px}
+.arrows{display:none}
+@media(min-width:1024px){
+  .sh{padding-bottom:14px;margin-bottom:28px}
+  .sh h2{font-size:30px}.sh h2 small{font-size:14px;margin-top:4px}
+  .more{font-size:14px}.more:hover{color:var(--primary)}
+  .arrows{display:flex;gap:6px}
+  .arrows button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--hair);border-radius:var(--r-s);transition:.15s}
+  .arrows button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+}
+
+/* product card — no chrome: image tile, name, price */
+.cC{position:relative;flex:none;width:148px;display:flex;flex-direction:column;scroll-snap-align:start}
+.cC-img{position:relative;aspect-ratio:1/1.14;border-radius:var(--r-s);overflow:hidden;background:#f1ebe5}
+.cC-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .2s}
+.cC:hover .cC-img img{transform:scale(1.04)}
+.fav{position:absolute;top:6px;left:6px;z-index:2;display:grid;place-items:center;width:30px;height:30px;border-radius:var(--r-s);background:#fff;color:#6f6862;transition:.15s}
+.fav:hover,.fav.on{color:var(--sale-b)}.fav.on svg{fill:currentColor}
+.cC-off{position:absolute;top:6px;right:6px;z-index:2;padding:3px 7px;border-radius:2px;background:var(--sale-b);color:#fff;font-size:11px;font-weight:700;line-height:1.4}
+.cC-add{position:absolute;bottom:6px;left:6px;z-index:2;display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-s);background:#fff;color:var(--primary);transition:.15s}
+.cC-add:hover,.cC-add.ok{background:var(--primary);color:#fff}
+.cC-dots{position:absolute;bottom:10px;right:8px;z-index:2;display:flex}
+.cC-dots i{width:14px;height:14px;border-radius:50%;margin-inline-start:-4px;box-shadow:0 0 0 2px #fff}
+.cC-out{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:6px 8px;background:rgba(255,255,255,.92);color:var(--muted);font-size:11px;font-weight:600;text-align:center}
+.cC-b{display:flex;flex:1;flex-direction:column;padding-top:10px}
+.cC h3{font-size:12px;font-weight:500;line-height:1.75;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px}
+.cC-p{margin-top:auto;padding-top:6px}
+.cC-p .o{font-size:11px;color:#9a948d}
+.cC-p .n{display:flex;align-items:baseline;gap:4px}
+.cC-p b{font-size:15px;font-weight:800}.cC-p small{font-size:10px;color:var(--muted)}
+.cC.sale .cC-p b{color:var(--sale-b)}
+.cC.out .cC-img img{opacity:.45}.cC.out .cC-add,.cC.out .cC-dots{display:none}
+.cC.out h3,.cC.out .cC-p b{color:#a9a39c}
+@media(min-width:1024px){
+  .cC{width:228px}
+  .cC-img{aspect-ratio:1/1.1}
+  .cC-b{padding-top:14px}
+  .cC h3{font-size:14px;min-height:49px}.cC-p b{font-size:18px}.cC-p small{font-size:11px}.cC-p .o{font-size:13px}
+  .cC-off{top:10px;right:10px;font-size:12px;padding:4px 9px}
+  .fav{top:10px;left:10px;width:36px;height:36px}
+  .cC-add{bottom:10px;left:10px;width:38px;height:38px;opacity:0;transform:translateY(6px);transition:.2s}
+  .cC:hover .cC-add,.cC-add.ok{opacity:1;transform:none}
+  .cC-dots{bottom:14px;right:12px}.cC-dots i{width:16px;height:16px}
+  .cC-out{font-size:12px;padding:8px}
+}
+.rail{gap:12px;scroll-snap-type:x proximity}
+@media(min-width:1024px){.rail{gap:24px}}
+
+/* amazing — one flat colour block */
+.amz{padding:16px 0 20px;border-radius:var(--r);background:var(--primary);color:#fff}
+.amz-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-inline:16px;margin-bottom:14px}
+.amz-t{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800}
+.amz-t img{width:28px;height:28px}
+.amz .more{color:#fff}
+.timer{order:3;flex-basis:100%;display:flex;align-items:center;gap:4px;direction:ltr;justify-content:flex-start}
+.timer b{display:grid;place-items:center;min-width:32px;height:32px;border-radius:var(--r-s);background:#fff;color:var(--primary-active);font-size:15px;font-weight:800}
+.timer span{font-weight:800;opacity:.7}
+.amz .rail{padding-inline:16px;scroll-padding-inline:16px}
+.amz-hr{display:contents}
+@media(min-width:1024px){
+  .amz{padding:36px 0 44px}
+  .amz-h{flex-wrap:nowrap;padding-inline:40px;margin-bottom:28px}
+  .amz-t{font-size:32px;gap:14px}.amz-t img{width:48px;height:48px}
+  .amz-hr{display:flex;align-items:center;gap:28px}
+  .timer{order:0;flex-basis:auto;gap:6px}.timer b{min-width:50px;height:50px;font-size:22px}
+  .amz .more:hover{opacity:.8}
+  .amz .arrows button{border-color:rgba(255,255,255,.45);color:#fff}.amz .arrows button:hover{background:#fff;border-color:#fff;color:var(--primary-active)}
+  .amz .rail{padding-inline:40px;scroll-padding-inline:40px}
+}
+.amz .arrows{display:none}
+@media(min-width:1024px){.amz .arrows{display:flex}}
+
+/* cards sitting on a colour block read white */
+.amz .cC h3,.amz .cC-p b,.fr .cC h3,.fr .cC-p b,.amz .cC.sale .cC-p b,.fr .cC.sale .cC-p b{color:#fff}
+.amz .cC-p small,.amz .cC-p .o,.fr .cC-p small,.fr .cC-p .o{color:rgba(255,255,255,.72)}
+.amz .cC.out h3,.amz .cC.out .cC-p b,.fr .cC.out h3,.fr .cC.out .cC-p b{color:rgba(255,255,255,.55)}
+
+/* board 4 — plain images */
+.b4{display:grid;gap:8px}
+.b4 img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.b4 .tall img{aspect-ratio:2400/280;height:auto}
+.b4 .tiles{display:flex;gap:8px;overflow-x:auto;cursor:grab}
+.b4 .tiles>*{flex:none;width:76%}
+@media(min-width:1024px){
+  .b4{gap:20px}
+  .b4 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;overflow:visible}
+  .b4 .tiles>*{width:auto}
+}
+
+/* top selling — captions under the photos, hairline list */
+.ts{display:grid;gap:14px 12px}
+.pod{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.pc{display:block}
+.pc .im{position:relative;border-radius:var(--r-s);overflow:hidden;background:#f1ebe5;aspect-ratio:1/1.1}
+.pc.f{grid-column:1/-1}.pc.f .im{aspect-ratio:1/1}
+.pc img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.pc:hover img{transform:scale(1.04)}
+.pc .rk{position:absolute;top:0;right:0;display:grid;place-items:center;width:34px;height:40px;background:var(--ink);color:#fff;font-size:16px;font-weight:800;border-end-start-radius:var(--r-s)}
+.pc.f .rk{width:44px;height:52px;font-size:22px;background:var(--primary)}
+.pc .tg{position:absolute;bottom:8px;right:8px;padding:3px 9px;border-radius:2px;background:#fff;font-size:11px;font-weight:700}
+.pc .cp{padding-top:10px}
+.pc h3{font-size:12px;font-weight:500;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .pp{margin-top:2px;font-size:15px;font-weight:800}.pc .pp small{font-size:10px;font-weight:400;color:var(--muted);margin-inline-start:4px}
+.pc .soldout{display:inline-block;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted)}
+.pc.f h3{font-size:14px;font-weight:700}.pc.f .pp{font-size:18px}
+.rows{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:260px;gap:0 20px;overflow-x:auto;cursor:grab;border-top:1px solid var(--hair)}
+.rw{display:flex;align-items:center;gap:12px;padding-block:12px;border-bottom:1px solid var(--hair)}
+.rw .n{flex:none;width:22px;text-align:center;font-size:14px;font-weight:800;color:var(--primary)}
+.rw img{flex:none;width:60px;height:68px;border-radius:var(--r-s);object-fit:cover;background:#f1ebe5}
+.rw h3{font-size:12px;font-weight:500;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rw .p{margin-top:2px;font-size:13px;font-weight:800}.rw .p small{font-size:10px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+.rw .p em,.hc .p em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}
+@media(min-width:1024px){
+  .ts{grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto;gap:28px 24px;align-items:start}
+  .ts-h{grid-column:1/-1;margin-bottom:0}
+  .pod{display:contents}
+  .pc.f{grid-column:1;grid-row:2/4}.pc.f .im{aspect-ratio:1/1.2}
+  .pc:not(.f) .im{aspect-ratio:1/1}
+  .pc .rk{width:44px;height:52px;font-size:20px}.pc.f .rk{width:60px;height:70px;font-size:30px}
+  .pc .cp{padding-top:14px}.pc h3{font-size:14px}.pc .pp{font-size:18px}.pc.f h3{font-size:17px}.pc.f .pp{font-size:22px}
+  .rows{grid-column:2/4;grid-row:3;grid-auto-columns:calc(50% - 12px);gap:0 24px;align-self:stretch;align-content:start}
+  .rw{padding-block:14px;gap:16px}.rw img{width:72px;height:82px}.rw h3{font-size:13px}.rw .p{font-size:15px}.rw .n{font-size:17px;width:28px}
+}
+
+/* promo + brands */
+.pr2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pr2 img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}
+@media(min-width:1024px){.pr2{gap:20px}}
+.brd{display:grid;gap:24px}
+.bg-p h3{padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--hair);font-size:13px;font-weight:700;color:var(--secondary-hover)}
+.bg-p .im{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bg-p img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}
+@media(min-width:1024px){.brd{grid-template-columns:1fr 1fr;gap:20px 40px}.bg-p h3{font-size:16px;padding-bottom:12px;margin-bottom:16px}.bg-p .im{gap:16px}}
+
+/* friday picks — flat olive block */
+.fr{border-radius:var(--r);padding:16px 0 20px;background:var(--secondary);color:#fff}
+.fr-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:16px;margin-bottom:14px}
+.fr-t{font-size:24px;font-weight:800;line-height:1.2}
+.fr-t small{display:block;margin-top:6px;font-size:12px;font-weight:400;opacity:.75}
+.fr-h img{width:96px}
+.fr .rail{padding-inline:16px;scroll-padding-inline:16px}
+@media(min-width:1024px){
+  .fr{padding:0;display:grid;grid-template-columns:300px minmax(0,1fr);align-items:center;min-height:520px}
+  .fr-h{flex-direction:column;align-items:flex-start;gap:28px;padding:40px;margin:0}
+  .fr-t{font-size:40px}.fr-t small{font-size:15px}.fr-h img{width:200px}
+  .fr .rail{padding-inline:0 40px;padding-block:40px;scroll-padding-inline:0}
+}
+
+/* hottest — hairline list */
+.hgrid{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:280px;gap:0 20px;overflow-x:auto;cursor:grab;border-top:1px solid var(--hair)}
+.hc{display:flex;gap:12px;align-items:center;padding-block:12px;border-bottom:1px solid var(--hair)}
+.hc img{flex:none;width:64px;height:74px;border-radius:var(--r-s);object-fit:cover;background:#f1ebe5}
+.hc h3{font-size:12px;font-weight:500;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hc .p{margin-top:2px;font-size:14px;font-weight:800}.hc .p small{font-size:10px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+.hc .p s{display:block;font-size:11px;font-weight:400;color:#9a948d}
+.hot .sh{border-bottom-color:var(--accent);border-bottom-width:3px}
+@media(min-width:1024px){
+  .hgrid{grid-template-rows:repeat(4,auto);grid-auto-columns:calc(33.333% - 16px);gap:0 24px}
+  .hc{padding-block:14px;gap:16px}.hc img{width:76px;height:88px}.hc h3{font-size:13px}.hc .p{font-size:16px}
+}
+
+/* footer — flat dark olive, columns split by hairlines */
+.ft{margin-top:48px;background:var(--secondary-hover);color:rgba(255,255,255,.72)}
+@media(min-width:1024px){.ft{margin-top:80px}}
+.ft a{transition:color .15s}.ft a:hover{color:#fff}
+.ft-m{display:block}.ft-d{display:none}
+.ft h2{color:#fff}
+.ft-top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.ft-top img,.ft-d .brand img{filter:brightness(0) invert(1)}
+.ft-top img{height:36px;width:auto}
+.soc{display:flex;gap:8px}
+.soc a{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.28);border-radius:var(--r-s)}
+.soc a:hover{background:#fff;color:var(--secondary-hover)!important;border-color:#fff}
+.ft-row{display:flex;justify-content:space-between;padding-bottom:14px;font-size:12px}
+.call{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border:1px solid rgba(255,255,255,.4);border-radius:var(--r-s);color:#fff;font-size:13px;font-weight:600}
+.acc{margin-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+details{border-bottom:1px solid rgba(255,255,255,.16)}
+summary{display:flex;justify-content:space-between;align-items:center;list-style:none;padding-block:15px;font-size:13px;font-weight:600;color:#fff;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .25s}details[open] summary svg{transform:rotate(180deg)}
+details ul{padding-bottom:14px;display:grid;gap:12px;font-size:12px}
+.ft-about{padding-block:20px}
+.ft-about h2{font-size:13px;font-weight:700}.ft-about p{font-size:11px;line-height:2;margin-top:6px}
+.badges{display:flex;gap:8px}
+.badges img{width:60px;height:60px;object-fit:contain;padding:6px;border-radius:var(--r-s);background:#fff}
+.ft-m .badges{justify-content:center;padding-bottom:12px}
+.copy{padding:6px 0 22px;text-align:center;font-size:11px;opacity:.7}
+@media(min-width:1024px){
+  .ft-m{display:none}.ft-d{display:grid;grid-template-columns:1.25fr 1.6fr 1fr;padding-block:56px 40px}
+  .ft-d>div{padding-inline:40px;border-inline-start:1px solid rgba(255,255,255,.16)}
+  .ft-d>div:first-child{padding-inline-start:0;border-inline-start:0}.ft-d>div:nth-child(3){padding-inline-end:0}
+  .ft-d h2{font-size:15px;font-weight:800;margin-bottom:20px}
+  .ft-d .brand img{height:52px;width:auto}
+  .ft-d .brand .ab{margin-top:20px;font-size:13px;line-height:2.1;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+  .ft-d .brand .soc{margin-top:22px}
+  .links{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .links ul{display:grid;gap:13px;font-size:13px}
+  .ct{display:grid;gap:18px}
+  .ct div{display:flex;align-items:center;gap:14px;font-size:12px}
+  .ct svg{flex:none;color:var(--accent)}.ct b{display:block;margin-top:2px;font-size:15px;font-weight:700;color:#fff}
+  .ft-bot{grid-column:1/-1;display:flex!important;align-items:center;justify-content:space-between;margin-top:40px;padding:20px 0 0!important;border-top:1px solid rgba(255,255,255,.16);border-inline-start:0!important;font-size:12px}
+  .ft-bot .badges img{width:52px;height:52px}
+}
+
+/* mobile bottom nav — flat bar */
+.bn{position:fixed;inset-inline:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(4,1fr);height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--hair)}
+.bn a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8d8780;font-size:10px;font-weight:600}
+.bn a.on{color:var(--primary)}
+.bn a.on::before{content:"";position:absolute;top:-1px;width:28px;height:2px;background:var(--primary)}
+@media(min-width:1024px){.bn{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="shared/data.js"></script>
+<script src="shared/static.js"></script>
+<script src="shared/util.js"></script>
+<script>
+const H = HOME, S = ASSETS, F = FOOTER;
+P.check = '<path d="m5 12.5 4.500 4.500L19 7"/>';
+const dots = (p) => p.colors.length ? `<div class="cC-dots">${p.colors.slice(0, 4).map((c) => `<i style="background:${c}"></i>`).join("")}</div>` : "";
+const card = (p) => `
+<a class="cC ${p.pct > 0 ? "sale" : ""} ${p.available ? "" : "out"}" href="#" draggable="false">
+  <div class="cC-img"><img src="${p.img}" alt="" loading="lazy" draggable="false">
+    <button class="fav" data-fav aria-label="علاقه‌مندی">${ic("heart", 16)}</button>
+    ${p.pct > 0 && p.available ? `<span class="cC-off">${fa(p.pct)}٪</span>` : ""}
+    ${p.available ? `<button class="cC-add" data-add aria-label="افزودن به سبد">${ic("plus", 18, 2)}</button>${dots(p)}` : `<span class="cC-out">ناموجود</span>`}</div>
+  <div class="cC-b"><h3>${p.name}</h3>
+    <div class="cC-p">${p.pct > 0 && p.available ? `<div class="o"><s>${fa(p.original)}</s></div>` : ""}<div class="n"><b>${fa(p.price)}</b><small>تومان</small></div></div></div>
+</a>`;
+const more = `<a class="more" href="#">مشاهده همه${ic("left", 14, 2.2)}</a>`;
+const arrows = `<div class="arrows"><button data-prev aria-label="قبلی">${ic("right", 18)}</button><button data-next aria-label="بعدی">${ic("left", 18)}</button></div>`;
+const head = (title, { sub = "", m = true, a = true } = {}) => `<div class="sh"><h2>${title}${sub ? `<small>${sub}</small>` : ""}</h2><div class="sh-l">${m ? more : ""}${a ? arrows : ""}</div></div>`;
+const timer = `<div class="timer" aria-label="زمان باقی‌مانده"><b data-t>۰۰</b><span>:</span><b data-t>۰۰</b><span>:</span><b data-t>۰۰</b></div>`;
+const pod = (p, i) => `
+<a class="pc ${i === 0 ? "f" : ""}" href="#" draggable="false"><div class="im"><img src="${p.img}" alt="" loading="lazy" draggable="false"><span class="rk">${fa(i + 1)}</span>${i === 0 ? `<span class="tg">پرفروش‌ترین هفته</span>` : ""}</div>
+  <div class="cp"><h3>${p.name}</h3>${p.available ? `<div class="pp">${fa(p.price)}<small>تومان</small></div>` : `<span class="soldout">ناموجود</span>`}</div></a>`;
+const row = (p, i) => `
+<a class="rw" href="#" draggable="false"><span class="n">${fa(i + 4)}</span><img src="${p.img}" alt="" loading="lazy" draggable="false">
+  <div><h3>${p.name}</h3><div class="p">${p.available ? `${fa(p.price)}<small>تومان</small>` : `<em>ناموجود</em>`}</div></div></a>`;
+const hc = (p) => `
+<a class="hc" href="#" draggable="false"><img src="${p.img}" alt="" loading="lazy" draggable="false">
+  <div><h3>${p.name}</h3><div class="p">${p.available ? `${p.pct > 0 ? `<s>${fa(p.original)}</s>` : ""}${fa(p.price)}<small>تومان</small>` : `<em>ناموجود</em>`}</div></div></a>`;
+const acc = (t, items) => `<details><summary>${t}${ic("down", 18)}</summary><ul>${items.map((i) => `<li><a href="#">${i}</a></li>`).join("")}</ul></details>`;
+const cats = H.categories.map((c) => c.title);
+const social = `<div class="soc"><a href="#" aria-label="اینستاگرام">${ic("insta", 18)}</a><a href="#" aria-label="ایکس">${ic("x", 16)}</a><a href="#" aria-label="لینکدین">${ic("linkedin", 18)}</a></div>`;
+const badges = `<div class="badges"><img src="${S.enamad}" alt=""><img src="${S.enamad}" alt=""><img src="${S.samandehi}" alt=""></div>`;
+
+html("#app", `
+<header class="hd"><div class="wrap">
+  <div class="hd-in">
+    <a class="hd-logo" href="#"><img class="dk" src="${S.logo}" alt="مادراستایل"><img class="mb" src="${S.logoM}" alt="مادراستایل"></a>
+    <label class="search">${ic("search", 19)}<input placeholder="جستجو در مادراستایل" aria-label="جستجو"></label>
+    <div class="hd-act"><a class="login" href="#">${ic("user", 18)}ورود / ثبت‌نام</a><a class="round" href="#" aria-label="سبد خرید">${ic("cart", 21)}</a></div>
+  </div>
+  <nav class="hd-nav"><button class="all">${ic("menu", 18)}دسته‌بندی‌ها</button><a href="#">شگفت‌انگیزها</a><a href="#">پرفروش‌ترین‌ها</a><a href="#">برندها</a></nav>
+</div></header>
+
+<main>
+<h1 class="sr">فروشگاه اینترنتی مادراستایل</h1>
+<section class="wrap hero" id="hero">
+  <div class="hero-frame">
+    ${H.hero.map((s) => `<a class="slide" href="#"><picture><source media="(min-width:1024px)" srcset="${s.d}"><img src="${s.m}" alt="${s.title}" draggable="false"></picture></a>`).join("")}
+    <button class="hero-ar p" data-hprev aria-label="قبلی">${ic("right", 20)}</button><button class="hero-ar n" data-hnext aria-label="بعدی">${ic("left", 20)}</button>
+  </div>
+  <div class="hero-tabs">${H.hero.map((s) => `<button data-go><span>${s.title}</span></button>`).join("")}</div>
+</section>
+
+<section class="wrap"><div class="cats" data-rail>
+  ${H.categories.map((c) => `<a class="cat" href="#"><span class="c"><img src="${c.icon}" alt="" draggable="false"></span>${c.title}</a>`).join("")}
+</div></section>
+
+<section class="wrap sec" data-rail-scope><div class="amz">
+  <div class="amz-h"><div class="amz-t"><img src="${S.dling}" alt="">شگفتانه امروز</div>
+    <div class="amz-hr">${timer}${more}${arrows}</div></div>
+  <div class="rail" data-rail>${H.amazing.map(card).join("")}</div>
+</div></section>
+
+<section class="wrap sec"><div class="b4">
+  <div class="tall"><img src="${H.board4.tall}" alt="" loading="lazy" draggable="false"></div>
+  <div class="tiles" data-rail>${H.board4.wide.map((w) => `<div><img src="${w}" alt="" loading="lazy" draggable="false" style="aspect-ratio:16/9"></div>`).join("")}</div>
+</div></section>
+
+<section class="wrap sec"><div class="ts">
+  <div class="sh ts-h"><h2>محصولات پرفروش<small>در این هفته</small></h2></div>
+  <div class="pod">${H.topSelling.slice(0, 3).map(pod).join("")}</div>
+  <div class="rows" data-rail>${H.topSelling.slice(3).map(row).join("")}</div>
+</div></section>
+
+<section class="wrap sec" data-rail-scope>
+  ${head("محبوب‌ترین‌ها")}
+  <div class="rail" data-rail>${H.popular.map(card).join("")}</div>
+</section>
+
+<section class="wrap sec"><div class="pr2">${H.promo2.map((s) => `<div><img src="${s}" alt="" loading="lazy" draggable="false"></div>`).join("")}</div></section>
+
+<section class="wrap sec">
+  ${head("پیشنهاد ویژه برندهای محبوب", { m: false, a: false })}
+  <div class="brd">${H.brands.map((g) => `<div class="bg-p"><h3>${g.title}</h3><div class="im">${g.images.slice(0, 2).map((s) => `<img src="${s}" alt="" loading="lazy" draggable="false">`).join("")}</div></div>`).join("")}</div>
+</section>
+
+<section class="wrap sec" data-rail-scope><div class="fr">
+  <div class="fr-h"><div class="fr-t">منتخب جمعه<small>پیشنهاد ویژه مخصوص امروز</small></div><img src="${S.special}" alt=""></div>
+  <div class="rail" data-rail>${H.friday.map(card).join("")}</div>
+</div></section>
+
+<section class="wrap sec hot">
+  ${head("داغ‌ترین چند ساعت گذشته", { m: false, a: false })}
+  <div class="hgrid" data-rail>${H.hottest.map(hc).join("")}</div>
+</section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="ft-d">
+    <div class="brand"><img src="${S.logo}" alt="مادراستایل"><p class="ab">${F.about}</p>${social}</div>
+    <div class="links">
+      <div><h2>خرید از مادراستایل</h2><ul>${cats.map((c) => `<li><a href="#">${c}</a></li>`).join("")}</ul></div>
+      <div><h2>خدمات مشتریان</h2><ul>${F.service.map((c) => `<li><a href="#">${c}</a></li>`).join("")}</ul></div>
+      <div><h2>اطلاعات مادراستایل</h2><ul>${F.info.map((c) => `<li><a href="#">${c}</a></li>`).join("")}</ul></div>
+    </div>
+    <div><h2>راه‌های ارتباطی</h2><div class="ct"><div>${ic("phone", 22)}<span>تماس با پشتیبانی<b>${F.phone}</b></span></div><div>${ic("mail", 22)}<span>ایمیل<b>${F.email}</b></span></div></div></div>
+    <div class="ft-bot"><span>${F.copyright}</span>${badges}</div>
+  </div>
+  <div class="ft-m">
+    <div class="ft-top"><img src="${S.logoM}" alt="مادراستایل">${social}</div>
+    <div class="ft-row"><span>ایمیل</span><span>${F.email}</span></div>
+    <a class="call" href="#">${ic("phone", 18)}تماس با پشتیبانی</a>
+    <div class="acc">${acc("خرید از مادراستایل", cats)}${acc("خدمات مشتریان", F.service)}${acc("اطلاعات مادراستایل", F.info)}</div>
+    <div class="ft-about"><h2>${F.headline}</h2><p>${F.about}</p></div>
+    ${badges}<div class="copy">${F.copyright}</div>
+  </div>
+</div></footer>
+
+<nav class="bn" aria-label="منوی اصلی">
+  <a class="on" href="#">${ic("home", 22)}<span>خانه</span></a><a href="#">${ic("grid", 22)}<span>دسته‌بندی</span></a><a href="#">${ic("cart", 22)}<span>سبد خرید</span></a><a href="#">${ic("user", 22)}<span>پروفایل</span></a>
+</nav>`);
+
+$$("[data-add]").forEach((b) => (b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); b.classList.toggle("ok"); b.innerHTML = ic(b.classList.contains("ok") ? "check" : "plus", 18, 2); }));
+bindRails(); favs(); countdown(document); hero($("#hero"));
+</script>
+</body>
+</html>
